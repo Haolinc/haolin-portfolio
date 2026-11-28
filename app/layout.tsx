@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import Footer from "./Footer";
-import { Analytics } from '@vercel/analytics/next';
+import CloudflareAnalytics from "./components/CloudflareAnalytics";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -37,7 +37,7 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col">
         {children}
         <Footer/>
-        <Analytics />
+        <CloudflareAnalytics token={process.env.NEXT_PUBLIC_CF_BEACON_TOKEN}/>
     </body>
     </html>
   );

@@ -1,0 +1,7 @@
+# Copy to .dev.vars for local development. Never deploy these values.
+
+# Skips the Cloudflare Access check so /api/admin works on your machine.
+ADMIN_AUTH_DISABLED=true
+
+# Lets the Next.js dev server on port 3000 call the Worker on port 8787.
+CORS_ALLOWED_ORIGINS=http://localhost:3000

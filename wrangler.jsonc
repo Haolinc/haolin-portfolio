@@ -1,0 +1,48 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "haolin-portfolio",
+  "main": "worker/src/index.ts",
+  "compatibility_date": "2026-11-01",
+
+  // The Next.js static export. Matching files are served for free without running the Worker.
+  // /api and /media always go to the Worker. Anything else that matches no file falls through to it too,
+  // which is why not_found_handling is left unset: setting it would answer those requests before the Worker
+  // could redirect old /<slug> links. The Worker serves 404.html itself instead.
+  "assets": {
+    "directory": "./out",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*", "/media/*"]
+  },
+
+  // Text content. Create it with `npx wrangler d1 create portfolio` and paste the id here.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "portfolio",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+
+  // Images. Create it with `npx wrangler r2 bucket create portfolio-media`.
+  "r2_buckets": [
+    {
+      "binding": "MEDIA_BUCKET",
+      "bucket_name": "portfolio-media"
+    }
+  ],
+
+  // Public settings. Local overrides go in .dev.vars (see .dev.vars.example).
+  "vars": {
+    // Your Cloudflare Access team URL, for example https://your-team.cloudflareaccess.com
+    "ACCESS_TEAM_DOMAIN": "",
+    // The Application Audience (AUD) tag of the Access application that protects /admin
+    "ACCESS_AUD": "",
+    // Leave empty to serve images through the Worker at /media, or set an R2 custom domain
+    "MEDIA_BASE_URL": ""
+  },
+
+  "observability": {
+    "enabled": true
+  }
+}

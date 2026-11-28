@@ -39,3 +39,14 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# cloudflare
+.wrangler/
+.dev.vars*
+!.dev.vars.example
+
+# generated seed sql
+/seed/seed.sql
+
+# local claude code settings
+.claude/settings.local.json

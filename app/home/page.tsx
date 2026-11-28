@@ -3,15 +3,13 @@ import HeroSection from './components/HeroSection';
 import ProjectSection from './components/ProjectSection';
 import TimelineSection from './components/TimelineSection';
 import ContactSection from './components/ContactSection';
-import { getProjects } from './fileHelper';
 
-export default async function Portfolio() {
-    const projectBreifs = await getProjects();
+export default function Portfolio() {
     return (
         <div className="min-h-screen">
             <Header/>
             <HeroSection/>
-            <ProjectSection projectBriefs={projectBreifs}/>
+            <ProjectSection/>
             <TimelineSection/>
             <ContactSection/>
         </div>
