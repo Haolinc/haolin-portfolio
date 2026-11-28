@@ -1,0 +1,24 @@
+schema: spec-driven
+
+context: |
+  Personal portfolio that doubles as a reusable template for cheap websites.
+  Tech stack: Next.js 16 static export (app router, React 19, Tailwind 4) for the site,
+  a Cloudflare Worker (Hono) for the API, D1 for text content, R2 for images,
+  Cloudflare Access for admin auth. Everything targets the Cloudflare free tier.
+  The Next.js version has breaking changes from older versions, read node_modules/next/dist/docs before writing frontend code.
+  Displayed UI copy uses no em-dashes and no colons.
+
+rules:
+  design:
+    - Prefer the cheapest Cloudflare option that stays on the free tier, and say what it costs if it does not
+  tasks:
+    - Every task that adds or changes code, frontend or backend, includes its unit tests in the same task
+    - End every task group with a review step that rereads the diff and improves code and tests
+
+operations:
+  apply:
+    guidance:
+      - Names of variables and functions must read as plain English and follow clean code practice (small functions, one job each, no abbreviations)
+      - There should be unit tests to make sure things are covered, frontend and backend alike
+      - After each change, review it and make the improvements, tests included, before moving on
+      - Commit messages say briefly what changed, lowercase, no attribution or Co-Authored-By lines
