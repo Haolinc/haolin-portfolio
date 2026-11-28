@@ -1,4 +1,6 @@
-# Tests every push and pull request, and deploys main to Cloudflare Workers.
+# Tests pushes and pull requests, and deploys the cloudflare-migration branch to Cloudflare Workers.
+# main stays on Vercel, and vercel.json keeps Vercel off this branch.
+# The branch name appears in the push trigger and the deploy condition; scripts/deployConfig.test.ts keeps them in sync.
 #
 # Needs two repository secrets (Settings, Secrets and variables, Actions):
 #   CLOUDFLARE_API_TOKEN   an API token with the "Edit Cloudflare Workers" template plus D1 Edit
@@ -9,7 +11,7 @@ name: Test and deploy
 
 on:
   push:
-    branches: ["main"]
+    branches: ["cloudflare-migration"]
   pull_request:
   workflow_dispatch:
 
@@ -34,7 +36,7 @@ jobs:
 
   deploy:
     needs: test
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    if: github.ref == 'refs/heads/cloudflare-migration' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

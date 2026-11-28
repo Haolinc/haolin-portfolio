@@ -104,7 +104,14 @@ If the admin shows `auth_not_configured`, step 6.5 is missing. If it shows `unau
 
 ## Deploying from GitHub
 
-`.github/workflows/deploy.yml` runs lint, type checks, tests, and a build on every push and pull request. On `main` it then applies D1 migrations and runs `wrangler deploy`.
+This repository runs two versions of the site from two branches.
+
+| Branch | Hosted on | Why |
+| --- | --- | --- |
+| `main` | Vercel, through its git integration | The original site, kept up because old resumes link to it |
+| `cloudflare-migration` | Cloudflare Workers, through GitHub Actions | This template |
+
+`.github/workflows/deploy.yml` runs lint, type checks, tests, and a build on pushes to `cloudflare-migration` and on pull requests. For pushes to `cloudflare-migration` it then applies D1 migrations and runs `wrangler deploy`. `vercel.json` turns off Vercel builds for that branch, so `main` is the only branch Vercel deploys. `scripts/deployConfig.test.ts` fails if the workflow and `vercel.json` stop naming the branch in its `CLOUDFLARE_DEPLOY_BRANCH`, so rename it in all three at once.
 
 Add these repository secrets first.
 
@@ -114,11 +121,12 @@ Add these repository secrets first.
 ## Using this as a template for another site
 
 1. Rename the Worker, database, and bucket in `wrangler.jsonc`, and the database and bucket in `scripts/seed/seedSettings.ts`.
-2. Describe your content in `shared/contentSchemas.ts` and `shared/contentTypes.ts`.
-3. Add a migration in `migrations/` with `npx wrangler d1 migrations create portfolio <name>`.
-4. Write a repository in `worker/src/repositories/` and routes in `worker/src/routes/`, copying the timeline ones. Copy their tests too.
-5. Add the API calls to `lib/apiClient.ts`, then build pages and an admin panel on top.
-6. Replace `seed/` with your own starting content, or delete the seed scripts.
+2. Set the branch you deploy from in `.github/workflows/deploy.yml` and `CLOUDFLARE_DEPLOY_BRANCH` in `scripts/deployConfig.test.ts`, usually `main`. Delete `vercel.json` and its tests if you do not use Vercel.
+3. Describe your content in `shared/contentSchemas.ts` and `shared/contentTypes.ts`.
+4. Add a migration in `migrations/` with `npx wrangler d1 migrations create portfolio <name>`.
+5. Write a repository in `worker/src/repositories/` and routes in `worker/src/routes/`, copying the timeline ones. Copy their tests too.
+6. Add the API calls to `lib/apiClient.ts`, then build pages and an admin panel on top.
+7. Replace `seed/` with your own starting content, or delete the seed scripts.
 
 ## Useful commands
 
